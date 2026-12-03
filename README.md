@@ -25,3 +25,7 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+## Debugging on a phone
+
+With a development server reachable from the phone, open any app route with `?eruda=1` and tap the floating Eruda button to view console logs. If the URL already has query parameters, append `&eruda=1`. The console is opt-in for development builds and disabled in production builds.
