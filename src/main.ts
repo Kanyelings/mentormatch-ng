@@ -8,5 +8,17 @@ if (environment.production) {
   enableProdMode();
 }
 
-platformBrowserDynamic().bootstrapModule(AppModule)
-  .catch(err => console.error(err));
+async function bootstrap(): Promise<void> {
+  if (!environment.production && new URLSearchParams(window.location.search).get('eruda') === '1') {
+    try {
+      const { default: eruda } = await import('eruda');
+      eruda.init({ tool: ['console'] });
+    } catch (error) {
+      console.warn('Could not load the mobile debug console.', error);
+    }
+  }
+
+  await platformBrowserDynamic().bootstrapModule(AppModule);
+}
+
+bootstrap().catch(error => console.error(error));
